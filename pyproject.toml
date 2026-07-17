@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tls-certificate-manager"
+version = "1.0.0"
+description = "Free offline OpenSSL GUI for private-PKI certificate management"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Bibek Ganesh"}]
+keywords = [
+    "tls", "pki", "x509", "openssl", "pyside6", "certificate-management",
+    "certificate-authority", "mqtt", "mutual-tls", "desktop-application",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = ["PySide6>=6.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-qt>=4.4", "pyinstaller>=6", "ruff>=0.5"]
+
+[project.scripts]
+tls-certificate-manager = "rmqtt_tls_manager.application:main"
+# Retained for users upgrading from prerelease builds.
+rmqtt-tls-manager = "rmqtt_tls_manager.application:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["openssl: requires the OpenSSL executable", "gui: Qt GUI test"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

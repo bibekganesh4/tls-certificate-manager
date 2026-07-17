@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Uninstall TLS Certificate Manager
+Comment=Remove TLS Certificate Manager from the current user account
+Icon=edit-delete
+Terminal=true
+Exec=sh -c 'cd "$(dirname "$1")" && exec ./uninstall.sh' launcher %k
+Categories=Utility;

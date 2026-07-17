@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=TLS Certificate Manager
+GenericName=TLS Certificate and Private PKI Manager
+Comment=Generate, inspect, validate, and export TLS certificates offline
+Exec=rmqtt-tls-manager
+Icon=rmqtt-tls-manager
+StartupWMClass=rmqtt-tls-manager
+Terminal=false
+Categories=Utility;Security;
+Keywords=TLS;PKI;X.509;OpenSSL;Certificate;Security;
+X-License=MIT

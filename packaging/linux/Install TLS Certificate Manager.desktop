@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install TLS Certificate Manager
+Comment=Install TLS Certificate Manager for the current user
+Icon=system-software-install
+Terminal=true
+Exec=sh -c 'cd "$(dirname "$1")" && exec ./install.sh' launcher %k
+Categories=Utility;

@@ -1,0 +1,72 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test, lint, type-check, and coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build and packaging output
+build/
+dist/
+packaging/build/
+packaging/dist/
+*.egg-info/
+*.spec.bak
+
+# Generated release payloads (publish archives through GitHub Releases)
+release/installers/linux/*.tar.gz
+release/installers/linux/tls-manager-*-linux-*/
+release/installers/linux/tls-certificate-manager-*-linux-*/
+release/installers/linux/tls-certificate-manager-linux-x86_64
+release/installers/linux/SHA256SUMS.txt
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Runtime data, credentials, logs, and certificate material
+.env
+.env.*
+!.env.example
+*.log
+authentication.json
+history.json
+managed-vault.rtv
+managed-vault.lock
+*.rtb
+*.key
+*.p12
+*.pfx
+*.pem
+*.csr
+*.crt
+*.cer
+*.der
+*.zip
+*.7z
+
+# OpenSSL temporary/configuration artifacts
+*.srl
+*.cnf.tmp
+key-pass*
+passphrase*
+
+# Local user overrides and recovery exports
+*.local.toml
+*.local.json
+*recovery-key*

@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a reproducible problem without sharing sensitive material
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem.
+
+        **Never attach private keys, CA keys, passphrases, recovery keys, PKCS#12 files, encrypted vaults/backups, or production certificate bundles.** Use fictional disposable test material and redact paths, identities, fingerprints, and logs.
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and version
+      placeholder: Ubuntu 24.04 x86_64
+    validations:
+      required: true
+  - type: input
+    id: openssl
+    attributes:
+      label: OpenSSL version
+      description: Run `openssl version`. Do not include environment dumps.
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation method
+      options:
+        - GitHub Release installer
+        - Standalone executable
+        - Source installation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+      description: Explain what happened using only fictional or redacted data.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Open …
+        2. Select …
+        3. Click …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostics
+      description: Optional. Remove secrets, personal paths, identities, and certificate material.
+      render: text
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I have not attached private keys, passphrases, recovery material, PKCS#12 files, vaults, backups, or production certificates.
+          required: true
+        - label: I checked that screenshots and diagnostics contain no sensitive identities or local paths.
+          required: true
+

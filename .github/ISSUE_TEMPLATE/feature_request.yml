@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a focused improvement to TLS Certificate Manager
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user need and security implications clearly.
+
+        **Never attach private keys, CA keys, passphrases, recovery keys, PKCS#12 files, or production certificate bundles.**
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: security
+    attributes:
+      label: Security and compatibility impact
+      description: Discuss secret handling, offline operation, OpenSSL compatibility, and migration concerns.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This request does not include sensitive certificate or private-key material.
+          required: true
+
