@@ -2,9 +2,11 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -18,10 +20,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -29,10 +31,17 @@ jobs:
       - name: Install Ubuntu runtime dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes openssl libegl1 libxkbcommon-x11-0 libxcb-cursor0
+          sudo apt-get install --yes \
+            openssl \
+            libegl1 \
+            libxkbcommon-x11-0 \
+            libxcb-cursor0
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
 
       - name: Install project and development dependencies
-        run: python -m pip install --upgrade pip && python -m pip install -e '.[dev]'
+        run: python -m pip install -e '.[dev]'
 
       - name: Compile Python sources
         run: python -m compileall src
@@ -61,9 +70,19 @@ jobs:
           sha256sum --check SHA256SUMS.txt
 
       - name: Confirm release archive excludes sensitive material
+        shell: bash
         run: |
-          if tar -tzf release/installers/linux/tls-certificate-manager-v1.0.0.tar.gz \
+          archive="release/installers/linux/tls-certificate-manager-v1.0.0.tar.gz"
+
+          if [[ ! -f "$archive" ]]; then
+            echo "Release archive not found: $archive" >&2
+            exit 1
+          fi
+
+          if tar -tzf "$archive" \
             | grep -E '(^|/)([^/]+\.(key|p12|pfx|pem|csr|crt|cer|der|rtb|rtv)|authentication\.json|history\.json)$'; then
             echo "Sensitive or generated certificate artifact found in release archive" >&2
             exit 1
           fi
+
+          echo "Release archive safety check passed."
