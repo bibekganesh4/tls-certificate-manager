@@ -112,7 +112,7 @@ The installer reports missing prerequisites without modifying the operating syst
 
 ```bash
 git clone <repository-url>
-cd tls-certificate-manager
+cd openssl-tls-certificate-manager-gui-desktop
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -166,7 +166,7 @@ material. Read the complete [Security Model](docs/SECURITY.md) before production
 
 ```bash
 git clone <repository-url>
-cd tls-certificate-manager
+cd openssl-tls-certificate-manager-gui-desktop
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
