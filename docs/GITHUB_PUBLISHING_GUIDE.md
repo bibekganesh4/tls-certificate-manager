@@ -6,7 +6,7 @@ automatically and should be executed only by the repository owner.
 
 ## Recommended repository metadata
 
-- **Repository name:** `tls-certificate-manager`
+- **Repository name:** `openssl-tls-certificate-manager-gui-desktop`
 - **Display title:** TLS Certificate Manager
 - **Description:** Free offline OpenSSL GUI for generating, inspecting, validating,
   and exporting Root CA, Intermediate CA, server, and client TLS certificates.
@@ -37,7 +37,7 @@ history, logs, or personal paths.
 
 ## 2. Create the empty GitHub repository
 
-In GitHub, select **New repository**, use `tls-certificate-manager`, choose **Public**,
+In GitHub, select **New repository**, use `openssl-tls-certificate-manager-gui-desktop`, choose **Public**,
 and do not initialise it with a README, licence, or `.gitignore`; those files already
 exist locally.
 
@@ -78,14 +78,14 @@ After reviewing the staged diff:
 
 ```bash
 git commit -m "Release TLS Certificate Manager v1.0.0"
-git remote add origin https://github.com/YOUR-USERNAME/tls-certificate-manager.git
+git remote add origin https://github.com/YOUR-USERNAME/openssl-tls-certificate-manager-gui-desktop.git
 git push -u origin main
 ```
 
 SSH alternative:
 
 ```bash
-git remote add origin git@github.com:YOUR-USERNAME/tls-certificate-manager.git
+git remote add origin git@github.com:YOUR-USERNAME/openssl-tls-certificate-manager-gui-desktop.git
 git push -u origin main
 ```
 
